@@ -1,83 +1,78 @@
+<a name="top"></a>
+
 # Linux Commands & Tools Cheatsheet
 
-[![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](#)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+![Shell examples](https://img.shields.io/badge/Shell-Bash-266659?style=flat&logo=gnubash&logoColor=white)
 
-This repository contains a collection of Linux commands and tools that I’ve found particularly useful. I have grouped this into categories for easy reference.
+A Linux reference for the tasks I come back to, from finding a file to tracing a failed service. Pick a topic below or search the page for a command.
 
-Inspired by: <a href="https://github.com/trinib/Linux-Bash-Commands">trinib/Linux-Bash-Commands</a></p>
+**Quick lookups** · [Disk space](#disk) · [DNS](#dns) · [Service logs](#journalctl) · [Scheduled jobs](#cron)
 
----
+> [!WARNING]
+> Run one example at a time. Replace placeholders such as `<directory>` before running a command. Check the target with `pwd` and `ls -la` before deleting files or changing permissions. Practise disruptive commands in a disposable environment.
+
+Inspired by [trinib/Linux-Bash-Commands](https://github.com/trinib/Linux-Bash-Commands).
 
 ## Contents
 
+**Getting Started**
+
 - [Command Information](#command-information)
 - [Command History](#command-history)
+
+**Files and Directories**
+
 - [Navigating Directories](#navigating-directories)
 - [Managing Directories](#managing-directories)
 - [Managing Files](#managing-files)
 - [Viewing & Processing Files](#viewing--processing-files)
 - [Redirection & Pipelines](#redirection--pipelines)
 - [Finding Files & Directories](#finding-files--directories)
-- [Archiving & Compressing Files](#archiving--compressing-files)
-  - [tar](#tar)
-  - [zip & unzip](#zip--unzip)
-  - [gzip & gunzip](#gzip--gunzip)
-  - [xz](#xz)
+
+**Text and Archives**
+
 - [Searching, Filtering & Modifying Data](#searching-filtering--modifying-data)
-  - [grep](#grep)
-  - [sed](#sed)
+- [Archiving & Compressing Files](#archiving--compressing-files)
+
+**Access and Accounts**
+
+- [File Permissions](#file-permissions)
 - [User Management](#user-management)
-  - [Add User](#add-user)
-  - [Modify User](#modify-user)
-  - [Remove User](#remove-user)
-  - [Add Group](#add-group)
-  - [Modify Group](#modify-group)
-  - [Remove Group](#remove-group)
+
+**Editors and Packages**
+
 - [Text Editors](#text-editors)
-  - [nano](#nano)
 - [Package Management](#package-management)
-  - [Debian / Ubuntu](#debian--ubuntu)
-  - [Fedora](#fedora)
+
+**Processes and Hardware**
+
 - [Process Management](#process-management)
-  - [Process Priority](#process-priority)
-  - [Killing Processes](#killing-processes)
-  - [Jobs](#jobs)
-  - [List of Open Files](#list-of-open-files)
 - [System Management](#system-management)
-  - [CPU](#cpu)
-  - [Memory](#memory)
-  - [Disk](#disk)
-  - [Hardware](#hardware)
+
+**Networking**
+
 - [Network Management](#network-management)
-  - [Network Troubleshooting](#network-troubleshooting)
-  - [DNS](#dns)
-  - [HTTP Requests](#http-requests)
-    - [curl](#curl)
-    - [wget](#wget)
+- [DNS](#dns)
+- [HTTP Requests](#http-requests)
+
+**Services and Scheduling**
+
 - [Systemd](#systemd)
-  - [systemctl](#systemctl)
-  - [journalctl](#journalctl)
 - [Scheduled Tasks](#scheduled-tasks)
-  - [cron](#cron)
-  - [at](#cron)
-  - [anacron](#anacron)
+
+**Terminals and Remote Access**
+
 - [Terminal Multiplexers](#terminal-multiplexers)
 - [Secure Shell Protocol (SSH)](#secure-shell-protocol-ssh)
 - [Secure Copy (SCP)](#secure-copy-scp)
 - [Rsync](#rsync)
+
+**Shell and Scripting**
+
 - [Shell Profile](#shell-profile)
 - [Environment Variables](#environment-variables)
 - [Scripting](#scripting)
-  - [Variables](#variables)
-  - [Conditional Statements](#conditional-statements)
-    - [Boolean Operators](#boolean-operators)
-    - [Numeric Operators](#numeric-operators)
-    - [String Operators](#string-operators)
-    - [IF Statements](#if-statements)
-    - [While Loops](#while-loops)
-    - [For Loops](#for-loops)
-    - [Case Statements](#case-statements)
-  - [Functions](#functions)
 
 ## Command Information
 
@@ -113,7 +108,7 @@ whereis <command>
 whatis <command>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Command History
 
@@ -140,7 +135,7 @@ history | grep <query>
 # Add a space before the command to prevent the command from showing in history
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Navigating Directories
 
@@ -236,7 +231,8 @@ pushd <directory>
 # Change back to the directory in the stack saved by `pushd`
 popd
 ```
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Managing Directories
 
@@ -262,7 +258,7 @@ rmdir <directory>
 rm -r <directory>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Managing Files
 
@@ -375,7 +371,7 @@ fallocate -l <size> <file>
 shred -vu -n <num> <file>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Viewing & Processing Files
 
@@ -513,7 +509,7 @@ column -t -s, <file>
 watch -n <secs> -d <command>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Redirection & Pipelines
 
@@ -552,6 +548,8 @@ cut -d ',' -f 1 | sort | uniq
 # Chain multiple commands to extract and manipulate data
 grep -i "<pattern>" <file> | awk -F ',' '{print $3}' | sort -u
 ```
+
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Finding Files & Directories
 
@@ -689,9 +687,11 @@ plocate -r '^/home/user/.*filename'
 sudo updatedb
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Searching, Filtering & Modifying Data
+
+[grep](#grep) · [sed](#sed)
 
 ### grep
 
@@ -763,8 +763,6 @@ grep -E '[a-z]*\.[a-z]*@[a-z]*\.[a-z]*' <file>
 grep -oE '\b[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\b' <file>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### sed
 
 ```bash
@@ -796,9 +794,11 @@ sed -i '10s/find_text/replace_text/' <input_file>
 sed -i '10,20s/find_text/replace_text/' <input_file>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Archiving & Compressing Files
+
+[tar](#tar) · [zip & unzip](#zip--unzip) · [gzip & gunzip](#gzip--gunzip) · [bzip2 & bunzip2](#bzip2--bunzip2) · [xz](#xz)
 
 ### tar
 
@@ -845,8 +845,6 @@ tar -caf <archive>.tar.bz2 /path/to/directory
 tar -caf <archive>.tar.xz /path/to/directory
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### zip & unzip
 
 ```bash
@@ -865,8 +863,6 @@ zip -r <archive>.zip /path/to/directory
 # Extract the contents of a zip archive into the current directory
 unzip <archive>.zip
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### gzip & gunzip
 
@@ -890,8 +886,6 @@ gunzip -k <archive>.gz
 zcat <archive>.gz
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### bzip2 & bunzip2
 
 ```bash
@@ -911,8 +905,6 @@ bunzip2 -k <archive>.bz2
 bzcat <archive>.bz2
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### xz
 
 ```bash
@@ -926,7 +918,7 @@ xz -k <file>
 xzcat <archive>.xz
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## File Permissions
 
@@ -997,9 +989,11 @@ chmod -R 755 <directory>
 chmod -R o-w <directory>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## User Management
+
+[Add User](#add-user) · [Modify User](#modify-user) · [Remove User](#remove-user) · [Add Group](#add-group) · [Modify Group](#modify-group) · [Remove Group](#remove-group)
 
 ```bash
 # Switch to the root user (superuser mode)
@@ -1102,8 +1096,6 @@ sudo chage --expiredate YYYY-MM-DD <user>
 chsh
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Add User
 
 ```bash
@@ -1149,8 +1141,6 @@ useradd -m -d /home/customhome -u 1001 -g users -G group1,group2 -s /bin/bash -e
 sudo useradd -r -s /bin/false -d /nonexistent -m <service_name>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Modify User
 
 ```bash
@@ -1191,8 +1181,6 @@ usermod -U <username>
 usermod -c "<Full Name or Comment>" <username>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Remove User
 
 ```bash
@@ -1212,8 +1200,6 @@ userdel -r -f <username>
 userdel <username>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Add Group
 
 ```bash
@@ -1226,8 +1212,6 @@ groupadd -g <gid> <new_group>
 # Create a system group (system groups typically have GIDs below 1000)
 groupadd -r <new_group>
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### Modify Group
 
@@ -1260,8 +1244,6 @@ chgrp -R <group> <directory>
 getent group <group>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Remove Group
 
 ```bash
@@ -1269,9 +1251,11 @@ getent group <group>
 groupdel <group>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Text Editors
+
+[Nano](#nano)
 
 ### Nano
 
@@ -1295,9 +1279,11 @@ nano +5,10 <file>
 nano -B <file>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Package Management
+
+[Debian / Ubuntu](#debian--ubuntu) · [Fedora](#fedora)
 
 ### Debian / Ubuntu
 
@@ -1342,8 +1328,6 @@ dpkg -i <package_name>.deb  # or --install <package_name>.deb
 dpkg -P <package>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Fedora
 
 ```bash
@@ -1375,9 +1359,11 @@ sudo dnf autoremove
 sudo dnf clean all
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Process Management
+
+[Process Priority](#process-priority) · [Killing Processes](#killing-processes) · [Jobs](#jobs) · [List of Open Files](#list-of-open-files)
 
 ```bash
 # Display a list of all running processes interactively (with real-time updates)
@@ -1441,8 +1427,6 @@ ps -eo pid,user,ni,cmd
 ps -u <username> -o pid,user,ni,cmd
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Process Priority
 
 Process priorities go from -20 (highest) to 19 (lowest).
@@ -1454,8 +1438,6 @@ sudo renice -5 -p <PID>
 # Change the nice value of all processes owned by a specific user
 sudo renice -10 -u <username>
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### Killing Processes
 
@@ -1484,8 +1466,6 @@ pkill -HUP <command_name>
 pkill -u <username>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Jobs
 
 ```bash
@@ -1507,8 +1487,6 @@ jobs
 # List all background jobs with their PIDs
 jobs -l
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### List of Open Files
 
@@ -1574,9 +1552,11 @@ lsof /dev/sda1
 lsof | grep swap
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## System Management
+
+[CPU](#cpu) · [Memory](#memory) · [Disk](#disk) · [Hardware](#hardware)
 
 ```bash
 # Show how long the system has been running, including load averages
@@ -1685,8 +1665,6 @@ sudo nano /etc/locale.gen
 sudo locale-gen
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### CPU
 
 ```bash
@@ -1699,8 +1677,6 @@ lscpu
 # Display the number of CPU cores available
 nproc
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### Memory
 
@@ -1726,8 +1702,6 @@ lsmem
 # Display a summary of memory block information (total, usable, offline)
 lsmem --summary
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### Disk
 
@@ -1766,8 +1740,6 @@ du -sh
 lsblk
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Hardware
 
 ```bash
@@ -1793,9 +1765,11 @@ lspci
 lsusb
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Network Management
+
+[Network Troubleshooting](#network-troubleshooting)
 
 ### Network Troubleshooting
 
@@ -1902,7 +1876,7 @@ nmap 192.168.4.3
 nmap -sP 192.168.1.1/24
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## DNS
 
@@ -1962,9 +1936,11 @@ nslookup example.com <nameserver>
 nslookup
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## HTTP Requests
+
+[curl](#curl) · [wget](#wget)
 
 ### curl
 
@@ -2015,8 +1991,6 @@ curl -u username:password https://example.com
 curl -x http://proxy.example.com:8080 https://example.com
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### wget
 
 ```bash
@@ -2048,9 +2022,11 @@ wget --user-agent="Mozilla/5.0 (compatible; MyDownloader/1.0)" https://example.c
 wget ftp://username:password@ftp.example.com/file.txt
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Systemd
+
+[systemctl](#systemctl) · [journalctl](#journalctl)
 
 ### systemctl
 
@@ -2106,8 +2082,6 @@ sudo systemctl mask <unit>
 # Unmask a unit, allowing it to be started again
 sudo systemctl unmask <unit>
 ```
-
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
 
 ### journalctl
 
@@ -2178,9 +2152,11 @@ journalctl --vacuum-time=2weeks
 journalctl --vacuum-size=500M
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Scheduled Tasks
+
+[cron](#cron) · [at](#at) · [anacron](#anacron)
 
 ### cron
 
@@ -2226,8 +2202,6 @@ crontab -r
 0 0 1 1 * <command>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### at
 
 `at` is used for scheduling one-time tasks to run at a specific time in the future. It is suitable for tasks that do not recur and need to be executed only once.
@@ -2258,8 +2232,6 @@ at -c 1
 at -r 1
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### anacron
 
 `anacron` is used for scheduling recurring jobs on systems that may not be running continuously, unlike cron. It ensures jobs run after the system is restarted, even if they were missed.
@@ -2287,9 +2259,11 @@ sudo nano /etc/anacrontab
 30 15 monthly_report /path/to/report_script.sh
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Terminal Multiplexers
+
+[Tmux Cheatsheet](#tmux-cheatsheet)
 
 Tmux is terminal multiplexer that allows multiple terminal sessions to be accessed simultaneously in a single window. It enables users to run multiple command-line programs concurrently and detach processes from their controlling terminals, allowing remote sessions to remain active without being visible.
 
@@ -2406,7 +2380,7 @@ Source: <https://tmuxcheatsheet.com>
 |-------------------------------------------|------------------------------------------------------------------------------|
 | `tmux list-keys` or `Ctrl + b` then `?`   | List key bindings                                                           |
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Secure Shell Protocol (SSH)
 
@@ -2465,7 +2439,7 @@ Host name
 $ ssh name
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Secure Copy (SCP)
 
@@ -2500,7 +2474,7 @@ scp -r -C -v /path/to/local/directory <username>@<remote_host>:/path/to/remote/d
 
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Rsync
 
@@ -2539,7 +2513,7 @@ rsync -avz --ignore-existing /file_src /file_dst
 rsync -zv /file_src /file_dst
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Shell Profile
 
@@ -2568,7 +2542,7 @@ alias df='df -h'
 alias du='du -h'
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Environment Variables
 
@@ -2616,9 +2590,11 @@ echo $HOSTNAME
 unset VAR_NAME
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Scripting
+
+[Variables](#variables) · [Conditional Statements](#conditional-statements) · [Functions](#functions) · [Exit Codes](#exit-codes)
 
 ### Variables
 
@@ -2743,8 +2719,6 @@ case $weather in
 esac
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
 ### Functions
 
 ```bash
@@ -2772,5 +2746,4 @@ exit 1
 echo $?
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-</details>
+[↑ Back to Top](#top) · [Contents](#contents)
